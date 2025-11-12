@@ -1,0 +1,38 @@
+Objective:
+Debug and fix the provided Dockerfile.Frontend that is failing during the fnm installation with the error "Could not infer shell type. Please set up manually."
+
+
+Context & Scope:
+This is for the Loan Management System frontend, which must use Rust-based tools as specified.
+The current Dockerfile fails at the fnm installation step when trying to install Node.js 22 LTS.
+The solution must maintain all original requirements: multi-stage build, minimal final image, HMR for development, and no Nginx.
+
+
+Technical Specifications:
+Input: The current failing Dockerfile (provided above) and the specific error message.
+Output: A corrected, working Dockerfile.Frontend file.
+
+
+Core Logic - Required Fixes:
+1. fnm Installation: The current installation method fails because it cannot detect the shell. The script needs explicit shell configuration for a non-interactive Docker environment.
+2. Environment Variables: The fnm command is not available in subsequent RUN commands because the shell environment isn't properly sourced.
+3. Variable Reference: $version is undefined in the original fnm install $version command.
+4. Shell Context: Each RUN command executes in a new shell session, losing the fnm PATH modifications.
+5. Error Handling: The fixed Dockerfile must build successfully through all stages without shell detection errors.
+
+
+Tech Stack & Requirements:
+Base Image: Continue using rust:alpine as required.
+Node Management: Use fnm but with proper Docker-friendly installation.
+Package Manager: pnpm via corepack.
+Node Version: 22 LTS (explicitly specified, not via undefined variable).
+Approach: Either:
+    - Download fnm binaries directly instead of using the interactive installer, OR
+    - Properly configure the shell profile to make fnm available across RUN commands.
+
+
+Quality Requirements:
+Reliability: The Dockerfile must build successfully in a clean environment.
+Minimalism: Maintain the multi-stage structure for optimal image size.
+Clarity: Include comments explaining the fixes for the shell and fnm installation issues.
+Testing: The final image should run and serve the application; the dev stage should support HMR.

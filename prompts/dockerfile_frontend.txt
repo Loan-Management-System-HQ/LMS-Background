@@ -1,0 +1,13 @@
+Create a docker file named "Dockerfile.Frontend"
+
+It is for Loan Management Project
+
+Requirements:
+- Always use "rust" based tool
+- Use fnm for node version management
+- Node version 22 LTS
+- Use pnpm
+- React 19
+- Typescript + SWC
+- Auto reload while developing (HMR or whatever it is called, use-polling-true)
+- It should be built in stanges for minimum size

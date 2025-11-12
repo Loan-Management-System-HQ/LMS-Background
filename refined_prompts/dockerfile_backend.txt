@@ -1,0 +1,57 @@
+Objective:
+Create a production-optimized Dockerfile.Backend in the directory lms-backend for the Loan Management System's Django backend that uses modern Rust-based tooling and follows Python best practices for a minimal, efficient deployment.
+
+Context & Scope:
+
+This Dockerfile is for the Django backend component of the Loan Management System, as defined in the System Design Document (SDD) which specifies Django as the backend framework.
+
+It must support the development and production deployment of the Django application that handles loan simulation calculations, user authentication, and API endpoints.
+
+The final image must be minimal and secure, suitable for deployment on Azure as per the project requirements.
+
+Technical Specifications:
+
+Input: The source code for the Django backend application.
+
+Output: A single, named Dockerfile.Backend file in the lms-backend
+
+Core Logic & Requirements:
+
+Base Images & Tools: Use a multi-stage build. The initial stage must use a rust base image to install uv (the Rust-based Python package manager).
+
+Python Environment: Use uv to:
+
+Create a virtual environment using Python 3.14
+
+Install Django 5.2 LTS and other project dependencies
+
+Manage the Python project configuration
+
+Code Quality: Configure ruff as the formatter and linter with specific formatting rules in pyproject.toml:
+
+Line width: 120 characters before wrapping
+
+Optimization: The final production stage must be based on a minimal image containing only the necessary runtime dependencies and application code.
+
+Structure: The Dockerfile must use multi-stage builds with clear separation between build dependencies and runtime environment.
+
+Tech Stack & Requirements:
+
+Language: Dockerfile syntax.
+
+Base Images: rust:alpine for build stages, a minimal Python or Alpine-based image for the final stage.
+
+Tools: uv (Rust-based Python package manager), Python 3.14, Django 5.2 LTS, ruff.
+
+Other: The file must be named Dockerfile.Frontend.
+
+Quality Requirements:
+
+Code Style: Follow Docker best practices: use multi-stage builds, minimize layers, clean up temporary files in the same RUN command.
+
+Documentation: Include clear comments within the Dockerfile explaining each major stage and the purpose of key commands.
+
+Testing: The resulting image should be able to run Django development server and production WSGI server.
+
+Additional Context for the Agent:
+*This Dockerfile is part of a larger Loan Management System with React frontend and Django backend. The Django application handles business logic for loan calculations, user management, and API endpoints as specified in the BRD and SDD documents. The focus is on creating a minimal, secure container that aligns with the project's 8-week deployment timeline and Azure hosting requirements.*

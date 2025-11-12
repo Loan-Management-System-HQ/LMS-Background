@@ -1,0 +1,12 @@
+Create a docker file named "Dockerfile.Frontend"
+
+It is for Loan Management Project
+
+Requirements:
+- Always use "rust" based tool
+- Use uv for python and project management
+- Create virutual env using python 3.14
+- Use Django 5.2 LTS
+- Use ruff formatter and linter
+- Configure pyproject.toml to have 120 for line-width before wrapping columns
+- Dockerfile should be built in stanges for minimum size
